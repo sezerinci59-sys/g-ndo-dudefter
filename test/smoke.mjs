@@ -1543,7 +1543,8 @@ await ctx3.close();
   [['ID', 'Tarih', 'Şantiye', 'Soru', 'Fotoğraf ID', 'Seçenekler', 'Cevap', 'Cevaplanma', 'Durum', 'Sonuç'],
    ['Q1', '28.11.2026', 'Köseilyas', 'Tarih 09.11 mi?', up.fileId, 'Evet | Hayır', '', '', 'Açık', ''],
    ['Q2', '28.11.2026', 'Gündoğdu', 'Firma hangisi?', '', '', '', '', 'Açık', ''],
-   ['Q0', '27.11.2026', 'Gündoğdu', 'Eski soru', '', '', 'tamam', 1, 'İşlendi', 'Deftere yazıldı']].forEach((r, i) => r.forEach((v, j) => qs.set(i + 1, j + 1, v)));
+   ['Q0', '27.11.2026', 'Gündoğdu', 'Yeni işlenen', '', '', 'tamam', Date.now() - 3600e3, 'İşlendi', 'Deftere yazıldı'],
+   ['QX', '20.11.2026', 'Gündoğdu', 'Eski işlenen', '', '', 'tamam', Date.now() - 30 * 3600e3, 'İşlendi', 'Eski']].forEach((r, i) => r.forEach((v, j) => qs.set(i + 1, j + 1, v)));
   const ctxQ = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const pQ = await ctxQ.newPage(); const errsQ = [];
   pQ.on('pageerror', (e) => errsQ.push('pageerror: ' + e.message));
@@ -1564,6 +1565,7 @@ await ctx3.close();
   await pQ.waitForFunction(() => !document.getElementById('qCard').hidden && document.querySelectorAll('#qList .qitem').length === 3, null, { timeout: 10000 });
   check((await pQ.textContent('#qBadge')) === '2', '4.1: Ayarlar\'ın en üstünde Sorular, 2 açık soru rozeti');
   check((await pQ.locator('#qList .qitem.done').count()) === 1, '4.0: işlenen soru "Son işlenenler"de');
+  check((await pQ.locator('#qList .qitem[data-qid="QX"]').count()) === 0, '4.2: 24 saatten eski işlenen soru görünmez');
   // fotoğraf
   await pQ.click('#qList [data-qphoto]');
   await pQ.waitForSelector('#qList img.qthumb');

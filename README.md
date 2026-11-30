@@ -83,7 +83,7 @@ Claude (her gün 16:00'daki otomatik görev) irsaliye ve günlük raporla ilgili
 - Cevap bekleyen soru varsa ⚙︎ düğmesinde kırmızı sayı çıkar.
 - **📷 Fotoğrafı göster** ile sorunun fotoğrafı açılır, dokununca büyür.
 - Seçeneğe dokun ya da cevabı yaz, **Gönder**. İnternet yoksa telefonda bekler, sonra gider.
-- Claude bir sonraki çalışmada cevabı işler; soru "Son işlenenler"e geçer ve ne yapıldığı yazar.
+- Claude bir sonraki çalışmada cevabı işler; soru "Son işlenenler"e geçer ve ne yapıldığı yazar. İşlenen soru 24 saat sonra uygulamada görünmez; SORULAR e-tablosunda kayıt olarak kalır.
 
 SORULAR sütunları: ID | Tarih | Şantiye | Soru | Fotoğraf ID | Seçenekler (" | " ile) | Cevap | Cevaplanma | Durum (Açık / Cevaplandı / İşlendi) | Sonuç. Satırları elle silmeyin.
 

@@ -2469,12 +2469,20 @@ async function pullQuestions() {
   finally { qBusy = false; }
 }
 function qSiteLabel(s) { return s || ''; }
+// İşlenen soru 24 saat görünür (cevap zamanından; cevap zamanı yoksa soru tarihinin ertesi günü sonuna kadar). E-Tabloda kalır.
+const Q_KEEP_MS = 24 * 3600 * 1000;
+function qRecent(q, now = Date.now()) {
+  if (q.answeredAt) return now - q.answeredAt < Q_KEEP_MS;
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(q.date || '').trim());
+  if (!m) return false;
+  return now - new Date(+m[3], +m[2] - 1, +m[1]).getTime() < 2 * Q_KEEP_MS;
+}
 function renderQuestions() {
   const card = $('qCard'), list = $('qList'); if (!card || !list) return;
   if (document.activeElement && list.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA') return; // yazarken bozma
   const items = readQ(), qa = readQA();
   const open = items.filter((q) => q.status !== 'İşlendi');
-  const done = items.filter((q) => q.status === 'İşlendi').slice(-3).reverse();
+  const done = items.filter((q) => q.status === 'İşlendi' && qRecent(q)).slice(-3).reverse();
   const waiting = open.filter((q) => q.status === 'Açık' && !qa[q.id]).length;
   $('qBadge').textContent = waiting ? String(waiting) : '';
   const dot = $('qDot'); if (dot) { dot.textContent = waiting ? String(waiting) : ''; dot.hidden = !waiting; }
