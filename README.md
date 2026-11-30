@@ -78,9 +78,9 @@ Web uygulaması adresi değişmez, kurulumu (`kurulum`) tekrar yapmanız gerekme
 
 ## Sorular (4.0)
 
-Claude (her gün 16:00'daki otomatik görev) irsaliye ve günlük raporla ilgili emin olmadığı şeyleri **Puantaj - Gündoğdu** e-tablosundaki **SORULAR** sekmesine yazar. Uygulamada en üstte **Sorular** kartı çıkar:
+Claude (her gün 16:00'daki otomatik görev) irsaliye ve günlük raporla ilgili emin olmadığı şeyleri **Puantaj - Gündoğdu** e-tablosundaki **SORULAR** sekmesine yazar. Sorular **Ayarlar'ın (⚙︎) en üstündedir**:
 
-- Kırmızı rozet cevap bekleyen soru sayısıdır.
+- Cevap bekleyen soru varsa ⚙︎ düğmesinde kırmızı sayı çıkar.
 - **📷 Fotoğrafı göster** ile sorunun fotoğrafı açılır, dokununca büyür.
 - Seçeneğe dokun ya da cevabı yaz, **Gönder**. İnternet yoksa telefonda bekler, sonra gider.
 - Claude bir sonraki çalışmada cevabı işler; soru "Son işlenenler"e geçer ve ne yapıldığı yazar.

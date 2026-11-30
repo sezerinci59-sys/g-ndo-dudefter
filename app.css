@@ -535,7 +535,10 @@ html[data-site="gundogdu"] .card h2{color:#2F4A63!important}
 .psel:not(.on){opacity:0}
 .photo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-/* 4.0: Sorular */
+/* 4.0: Sorular (Ayarlar'ın en üstünde) */
+#btnSettings{position:relative}
+.qdot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c0392b;color:#fff;font-size:12px;line-height:18px;font-weight:700;text-align:center;box-sizing:border-box}
+.qdot[hidden]{display:none}
 .qcard h2{display:flex;align-items:center;gap:8px}
 .qbadge{display:inline-block;min-width:22px;padding:1px 7px;border-radius:11px;background:#c0392b;color:#fff;font-size:13px;text-align:center}
 .qbadge:empty{display:none}

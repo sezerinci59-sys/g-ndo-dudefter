@@ -1557,8 +1557,12 @@ await ctx3.close();
     if (!localStorage.getItem('sd_settings')) { localStorage.setItem('sd_settings', JSON.stringify({ url, key: 'k' })); localStorage.setItem('sd_site', JSON.stringify('gundogdu')); }
   }, [GAS]);
   await pQ.goto(base + 'index.html');
+  await pQ.waitForFunction(() => !document.getElementById('qDot').hidden && document.getElementById('qDot').textContent === '2', null, { timeout: 10000 });
+  check(true, '4.1: ⚙︎ düğmesinde 2 bekleyen soru sayısı');
+  check(await pQ.evaluate(() => !document.querySelector('main #qCard')), '4.1: Sorular ana ekranda değil');
+  await pQ.click('#btnSettings');
   await pQ.waitForFunction(() => !document.getElementById('qCard').hidden && document.querySelectorAll('#qList .qitem').length === 3, null, { timeout: 10000 });
-  check((await pQ.textContent('#qBadge')) === '2', '4.0: Sorular kartı görünür, 2 açık soru rozeti');
+  check((await pQ.textContent('#qBadge')) === '2', '4.1: Ayarlar\'ın en üstünde Sorular, 2 açık soru rozeti');
   check((await pQ.locator('#qList .qitem.done').count()) === 1, '4.0: işlenen soru "Son işlenenler"de');
   // fotoğraf
   await pQ.click('#qList [data-qphoto]');
@@ -1572,7 +1576,7 @@ await ctx3.close();
   await pQ.click('#qList .qitem[data-qid="Q1"] [data-qsend]');
   await pQ.waitForFunction(() => /Gönderildi/.test(document.querySelector('#qList .qitem[data-qid="Q1"]').textContent), null, { timeout: 10000 });
   check(qs.get(2, 7) === 'Evet' && qs.get(2, 9) === 'Cevaplandı', '4.0: seçenek cevabı E-Tabloya yazıldı');
-  check((await pQ.textContent('#qBadge')) === '1', '4.0: rozet 1\'e düştü');
+  check((await pQ.textContent('#qBadge')) === '1' && (await pQ.textContent('#qDot')) === '1', '4.0: rozet 1\'e düştü');
   // internetsiz yazılı cevap: kuyrukta bekler, internet gelince gider
   offline = true;
   await pQ.fill('#qList .qitem[data-qid="Q2"] textarea', 'Meta Mimarlık');

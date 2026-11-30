@@ -2399,7 +2399,7 @@ document.querySelectorAll('#motionSeg [data-mf]').forEach((b) => b.addEventListe
   const v = Number(b.dataset.mf); ls.set('sd_motion', v); applyMotion(v); renderMotionSeg();
 }));
 renderMotionSeg();
-$('btnSettings').addEventListener('click', openSettings);
+$('btnSettings').addEventListener('click', () => { openSettings(); renderQuestions(); pullQuestions(); });
 $('closeSettings').addEventListener('click', () => { readSettingsForm(); hideAnim($('settings'), dur(420)); scheduleSync(300); });
 $('saveSettings').addEventListener('click', () => { readSettingsForm(); $('testResult').textContent = 'Kaydedildi ✓'; });
 $('testConn').addEventListener('click', async () => {
@@ -2477,6 +2477,7 @@ function renderQuestions() {
   const done = items.filter((q) => q.status === 'İşlendi').slice(-3).reverse();
   const waiting = open.filter((q) => q.status === 'Açık' && !qa[q.id]).length;
   $('qBadge').textContent = waiting ? String(waiting) : '';
+  const dot = $('qDot'); if (dot) { dot.textContent = waiting ? String(waiting) : ''; dot.hidden = !waiting; }
   card.hidden = !open.length && !done.length;
   list.textContent = '';
   for (const q of open) list.appendChild(qItem(q, qa[q.id]));

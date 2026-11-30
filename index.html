@@ -21,7 +21,7 @@
 <header class="top">
   <span class="top-side" aria-hidden="true"></span>
   <div class="apptitle">İmatek Şantiye Defteri</div>
-  <button type="button" id="btnSettings" class="icon-btn" aria-label="Ayarlar">⚙︎</button>
+  <button type="button" id="btnSettings" class="icon-btn" aria-label="Ayarlar">⚙︎<span id="qDot" class="qdot" hidden></span></button>
 </header>
 
 <nav class="tabs" id="siteTabs" role="tablist" data-pos="0">
@@ -52,12 +52,6 @@
     <div id="syncError" class="sync-error" hidden></div>
   </div>
   </div>
-
-  <section class="card qcard" id="qCard" hidden>
-    <h2>Sorular <span id="qBadge" class="qbadge"></span></h2>
-    <p class="hint">Claude'un sorduğu sorular. Cevabını gönder, bir sonraki çalışmada (16:00) işlenir.</p>
-    <div id="qList"></div>
-  </section>
 
   <section class="card">
     <div class="card-head">
@@ -123,6 +117,11 @@
   <div class="sheet scroll">
     <div class="winbar"><h1>Ayarlar</h1><button type="button" id="closeSettings" class="xclose" aria-label="Kapat">✕</button></div>
     <div class="winbody">
+    <div id="qCard" class="qcard" hidden>
+    <h2>Sorular <span id="qBadge" class="qbadge"></span></h2>
+    <p class="hint">Claude'un sorduğu sorular. Cevabını gönder, bir sonraki çalışmada (16:00) işlenir.</p>
+    <div id="qList"></div>
+    </div>
     <h2>Ekipler</h2>
     <p class="hint">Seçili şantiyenin ekipleri. Gizlenen ekibin kayıtları silinmez.</p>
     <div id="tfBar"><div id="tfPills" class="pills"></div><input type="search" id="tfSearch" placeholder="İsim ara" aria-label="İsim ara" autocomplete="off"></div>
